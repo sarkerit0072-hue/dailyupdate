@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A modern article and editorial website for news, ideas, guides, and stories.">
+  <title>The Daily Update | Articles & Stories</title>
+  <style>
+    :root{--bg:#090909;--panel:#141414;--panel2:#1b1b1b;--gold:#d6ad60;--gold2:#f0d59b;--text:#f4f1eb;--muted:#aaa39a;--line:rgba(214,173,96,.22);--max:1160px}
+    *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}button,input{font:inherit}.container{width:min(var(--max),calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(9,9,9,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-size:1.35rem;font-weight:900;letter-spacing:.08em}.logo span{color:var(--gold)}.nav-links{display:flex;gap:27px;list-style:none}.nav-links a{color:#c9c4ba;font-size:.9rem}.nav-links a:hover{color:var(--gold2)}.nav-right{display:flex;gap:10px;align-items:center}.search{width:155px;background:#171717;border:1px solid #333;border-radius:4px;padding:9px 11px;color:white}.menu{display:none;background:#171717;border:1px solid #444;color:white;border-radius:4px;padding:8px 11px}
+    .ad{width:min(var(--max),calc(100% - 40px));margin:18px auto;text-align:center}.ad-label{font-size:.65rem;letter-spacing:.2em;color:#8d877d;margin-bottom:6px}.ad a{display:block;border:1px dashed rgba(214,173,96,.35);background:linear-gradient(110deg,#17140f,#242018,#121212);padding:16px;border-radius:5px;color:var(--gold2);font-weight:700}.ad a:hover{border-color:var(--gold);background:#211c13}.ad small{display:block;color:var(--muted);font-weight:400;font-size:.72rem}.ad-side{margin:0;width:100%}.ad-side a{padding:24px 12px;min-height:150px;display:grid;place-content:center}
+    .hero{padding:65px 0 45px}.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}.feature{min-height:430px;border-radius:7px;overflow:hidden;position:relative;background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.08)),url('https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=1400&q=85') center/cover;display:flex;align-items:end;padding:35px}.feature-copy{max-width:650px}.eyebrow{color:var(--gold);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800}.feature h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.1;margin:12px 0}.feature p{color:#ddd;max-width:560px}.meta{font-size:.78rem;color:var(--muted);margin-top:14px}.side-feature{display:flex;flex-direction:column;gap:15px}.mini-story{background:var(--panel);border:1px solid rgba(255,255,255,.07);border-radius:6px;padding:21px;flex:1}.mini-story h3{font-size:1.2rem;line-height:1.35;margin:8px 0}.mini-story p{font-size:.88rem;color:var(--muted)}
+    section{padding:50px 0}.section-top{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.section-top h2{font-size:2rem;line-height:1.2}.section-top p{color:var(--muted);font-size:.9rem}.gold{color:var(--gold)}.content-grid{display:grid;grid-template-columns:1fr 290px;gap:28px}.articles{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.article{background:var(--panel);border:1px solid rgba(255,255,255,.07);border-radius:6px;overflow:hidden;transition:.2s}.article:hover{transform:translateY(-4px);border-color:var(--line)}.article img{width:100%;height:190px;object-fit:cover;display:block}.article-body{padding:19px}.category{font-size:.68rem;text-transform:uppercase;letter-spacing:.15em;color:var(--gold);font-weight:800}.article h3{font-size:1.15rem;line-height:1.35;margin:8px 0}.article p{font-size:.88rem;color:var(--muted)}.read{display:inline-block;margin-top:14px;color:var(--gold2);font-size:.83rem;font-weight:700}.sidebar-box{background:var(--panel);padding:22px;border:1px solid rgba(255,255,255,.07);border-radius:6px;margin-bottom:18px}.sidebar-box h3{font-size:1.1rem;margin-bottom:13px}.popular{list-style:none}.popular li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:.9rem;color:#d9d3c8}.popular li:last-child{border:0}.popular span{display:block;color:var(--muted);font-size:.72rem}
+    .newsletter{background:linear-gradient(120deg,#1a1711,#111);border:1px solid var(--line);border-radius:7px;padding:35px;display:flex;justify-content:space-between;align-items:center;gap:25px}.newsletter h2{font-size:1.7rem}.newsletter p{color:var(--muted);font-size:.9rem}.newsletter form{display:flex;gap:8px;min-width:min(390px,100%)}.newsletter input{min-width:0;flex:1;background:#090909;border:1px solid #39342a;color:white;padding:12px;border-radius:4px}.newsletter button{background:var(--gold);border:0;border-radius:4px;padding:12px 17px;font-weight:800;cursor:pointer}
+    footer{margin-top:55px;border-top:1px solid rgba(255,255,255,.08);padding:25px 0;color:var(--muted);font-size:.82rem}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.notice{color:var(--muted);font-size:.75rem;margin-top:10px}
+    @media(max-width:850px){.nav-links{display:none;position:absolute;top:75px;left:0;right:0;background:#111;padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}.nav-links.open{display:flex}.menu{display:block}.search{width:125px}.hero-grid,.content-grid{grid-template-columns:1fr}.side-feature{display:grid;grid-template-columns:1fr 1fr}.newsletter{align-items:flex-start;flex-direction:column}.newsletter form{width:100%}}
+    @media(max-width:560px){.container,.ad{width:calc(100% - 30px)}.nav{height:68px}.logo{font-size:1.1rem}.search{display:none}.hero{padding-top:35px}.feature{min-height:390px;padding:23px}.side-feature,.articles{grid-template-columns:1fr}.section-top{align-items:flex-start;flex-direction:column}.section-top h2{font-size:1.7rem}.newsletter{padding:23px}.newsletter form{flex-direction:column}.newsletter button{width:100%}}
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="logo" href="#home">THE DAILY<span>Update.</span></a>
+      <ul class="nav-links" id="navLinks"><li><a href="#home">Home</a></li><li><a href="#top-news">Top News</a></li><li><a href="#all-news">ALL News</a></li><li><a href="#about-us">About US</a></li><li><a href="#contact">Contact</a></li></ul>
+      <div class="nav-right"><input class="search" id="searchInput" type="search" placeholder="Search articles…" aria-label="Search articles"><button class="menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button></div>
+    </nav>
+  </header>
+
+  <!-- AD 1: Top banner. Replace the href with your direct advertisement URL. -->
+  <div class="ad"><div class="ad-label">ADVERTISEMENT</div><a href="https://full-measure.org/4/0e3271c8d683f30103d03c33e1f4d223" target="_blank" rel="noopener noreferrer sponsored">Your Top Banner Advertisement <small>Click here to visit advertiser</small></a></div>
+
+  <main id="home">
+    <section class="hero container" id="top-news">
+      <div class="hero-grid">
+        <article class="feature"><div class="feature-copy"><div class="eyebrow">Editor's pick · Featured story</div><h1>Ideas, stories & perspectives that move us forward.</h1><p>Thoughtful articles on technology, business, lifestyle, creativity, and the world around us.</p><div class="meta">By Editorial Team · 6 min read</div></div></article>
+        <div class="side-feature">
+          <article class="mini-story"><div class="eyebrow">Technology</div><h3>How digital innovation is changing everyday life</h3><p>A closer look at the tools shaping the way we work and connect.</p><div class="meta">5 min read · Today</div></article>
+          <article class="mini-story"><div class="eyebrow">Business</div><h3>Small steps that help build a stronger brand</h3><p>Practical ideas for communicating clearly with your audience.</p><div class="meta">4 min read · This week</div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AD 2: Home page banner, directly below the hero. -->
+    <div class="ad"><div class="ad-label">ADVERTISEMENT</div><a href="https://full-measure.org/4/0e3271c8d683f30103d03c33e1f4d223" target="_blank" rel="noopener noreferrer sponsored">Sponsored message · Discover more <small>Home page advertisement</small></a></div>
+
+    <section id="latest" class="container"><span id="all-news"></span>
+      <div class="section-top"><div><div class="eyebrow">Fresh from the journal</div><h2>Latest <span class="gold">articles.</span></h2></div><p>Ideas worth your time, updated regularly.</p></div>
+      <div class="content-grid">
+        <div class="articles" id="articleGrid">
+          <article class="article" data-search="technology future artificial intelligence digital innovation"><img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=80" alt="Technology and robotics"><div class="article-body"><div class="category">Technology</div><h3>Technology and the future of everyday work</h3><p>Explore how new digital tools are changing collaboration, creativity, and productivity.</p><a class="read" href="#article-details">Read article ↗</a><div class="meta">Editorial Team · 6 min read</div></div></article>
+          <article class="article" data-search="business entrepreneurship growth strategy"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" alt="Business analytics on a screen"><div class="article-body"><div class="category">Business</div><h3>Simple strategies for sustainable business growth</h3><p>Build a clear plan, understand your customers, and improve one step at a time.</p><a class="read" href="#article-details">Read article ↗</a><div class="meta">Staff Writer · 7 min read</div></div></article>
+          <article class="article" data-search="lifestyle habits wellness balance productivity"><img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=900&q=80" alt="Calm morning coffee and notebook"><div class="article-body"><div class="category">Lifestyle</div><h3>Small habits that make a meaningful difference</h3><p>Make room for focus, rest, and the routines that support your goals.</p><a class="read" href="#article-details">Read article ↗</a><div class="meta">Guest Contributor · 4 min read</div></div></article>
+          <article class="article" data-search="design creativity inspiration ideas"><img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=900&q=80" alt="Creative desk and workspace"><div class="article-body"><div class="category">Creativity</div><h3>Making space for better creative ideas</h3><p>A practical look at curiosity, experimentation, and thoughtful design.</p><a class="read" href="#article-details">Read article ↗</a><div class="meta">Editorial Team · 5 min read</div></div></article>
+        </div>
+        <aside>
+          <div class="sidebar-box" id="topics"><h3>Explore topics</h3><ul class="popular"><li>Technology <span>Digital life & innovation</span></li><li>Business <span>Ideas & entrepreneurship</span></li><li>Lifestyle <span>Everyday living</span></li><li>Creativity <span>Design & inspiration</span></li></ul></div>
+          <!-- AD 3: Sidebar advertisement. -->
+          <div class="ad ad-side"><div class="ad-label">ADVERTISEMENT</div><a href="https://full-measure.org/4/0e3271c8d683f30103d03c33e1f4d223" target="_blank" rel="noopener noreferrer sponsored">Your Sidebar Ad <small>Sponsored placement</small></a></div>
+          <div class="sidebar-box"><h3>Popular this week</h3><ul class="popular"><li>Building a personal learning habit <span>6 min read</span></li><li>What makes a story memorable? <span>4 min read</span></li><li>Planning your next big idea <span>8 min read</span></li></ul></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- AD 4: Between sections, after latest articles. -->
+    <div class="ad"><div class="ad-label">ADVERTISEMENT</div><a href="https://full-measure.org/4/0e3271c8d683f30103d03c33e1f4d223" target="_blank" rel="noopener noreferrer sponsored">A message from our sponsor <small>Between-sections advertisement</small></a></div>
+
+    <section class="container" id="about-us">
+      <div class="section-top"><div><div class="eyebrow">Who we are</div><h2>About <span class="gold">Us.</span></h2></div></div>
+      <div class="sidebar-box"><p>The Daily Update is an independent-style editorial platform sharing thoughtful news, useful ideas, and stories across technology, business, lifestyle, and creativity. Our aim is to make information engaging, clear, and worth your time.</p></div>
+    </section>
+
+    <section class="container" id="contact">
+      <div class="section-top"><div><div class="eyebrow">Get in touch</div><h2>Contact <span class="gold">Us.</span></h2></div><p>Questions, feedback, or story ideas are welcome.</p></div>
+      <div class="sidebar-box"><p>For editorial enquiries, feedback, or advertising opportunities, please contact the website team.</p><p style="margin-top:12px;color:var(--gold2)">Email: thedailyupdate.bd@gmail.com</p></div>
+    </section>
+
+    <section class="container" id="article-details"><div class="newsletter" id="newsletter"><div><div class="eyebrow">Stay in the loop</div><h2>Good reads, delivered.</h2><p>Get new stories and editorial highlights in your inbox.</p></div><form id="newsletterForm"><input type="email" placeholder="Your email address" aria-label="Your email address" required><button type="submit">Subscribe</button></form></div><p class="notice" id="newsletterNote">Demo subscription form. Connect an email marketing service to collect subscriptions.</p></section>
+  </main>
+
+  <!-- AD 5: Footer advertisement, immediately above footer. -->
+  <div class="ad"><div class="ad-label">ADVERTISEMENT</div><a href="https://full-measure.org/4/0e3271c8d683f30103d03c33e1f4d223" target="_blank" rel="noopener noreferrer sponsored">Footer Advertisement · Visit sponsor <small>Sponsored link</small></a></div>
+  <footer><div class="container footer-inner"><span>© <span id="year"></span> The Daily Edit. All rights reserved.</span><span>Stories with <span class="gold">substance</span>.</span></div></footer>
+
+  <script>
+    const menuBtn=document.getElementById('menuBtn');
+    const navLinks=document.getElementById('navLinks');
+    menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});
+    navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}));
+    document.getElementById('year').textContent=new Date().getFullYear();
+    document.getElementById('searchInput').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll('#articleGrid .article').forEach(card=>{const text=(card.innerText+' '+card.dataset.search).toLowerCase();card.style.display=text.includes(q)?'':'none';});});
+    document.getElementById('newsletterForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('newsletterNote').textContent='Thank you! This demo form is not connected to a mailing list yet.';});
+  </script>
+</body>
+</html>
